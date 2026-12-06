@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Science Review</title>
+<style>
+:root{--ink:#1E293B;--mut:#64748B;--line:#E2E8F0;--pri:#4F46E5;--ok:#16A34A;--bad:#DC2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:linear-gradient(160deg,#EEF2FF,#F0FDFA 60%,#FFF7ED);min-height:100%;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
+#app{max-width:820px;margin:0 auto;padding:14px 14px 100px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:18px;margin:12px 0}
+h1{font-size:26px;margin:6px 0}h2{font-size:21px;margin:4px 0 10px}
+.mut{color:var(--mut)}.sm{font-size:14px}.c{text-align:center}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-size:17px;font-weight:700;cursor:pointer;background:var(--pri);color:#fff;font-family:inherit}
+.btn:disabled{opacity:.35}.btn.ghost{background:#EEF2FF;color:var(--pri)}.btn.wide{width:100%}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who button{border:0;border-radius:20px;padding:26px 10px;font-size:24px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit}
+.pic{display:block;width:100%;max-height:330px;object-fit:contain;border-radius:14px;background:#F8FAFC;margin:10px 0}
+.big3{display:grid;gap:10px;margin:12px 0}
+.k{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 14px;font-size:18px;line-height:1.45}
+.k b.w{flex:none;min-width:118px;font-size:18px}
+.tip{background:#FEF9C3;border-radius:14px;padding:12px 14px;font-size:18px;line-height:1.5;margin-top:10px}
+ul.pts{margin:6px 0;padding-left:22px;font-size:18px;line-height:1.6}
+.chip{display:inline-block;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:700;color:#fff}
+.bar{height:9px;background:#E2E8F0;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:9px;transition:width .3s}
+.qt{font-size:21px;font-weight:700;line-height:1.45;margin:6px 0}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;cursor:pointer;font-size:18px;text-align:left;font-family:inherit;width:100%;color:var(--ink)}
+.opt .L{flex:none;width:34px;height:34px;border-radius:50%;background:#F1F5F9;display:grid;place-items:center;font-weight:800}
+.opt.good{border-color:var(--ok);background:#F0FDF4}.opt.good .L{background:var(--ok);color:#fff}
+.opt.badx{border-color:var(--bad);background:#FEF2F2}.opt.badx .L{background:var(--bad);color:#fff}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pbox{position:relative;border:3px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;background:#F8FAFC;padding:0}
+.pbox img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.pbox .L{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800}
+.pbox.good{border-color:var(--ok);box-shadow:0 0 0 4px #BBF7D0}.pbox.badx{border-color:var(--bad);box-shadow:0 0 0 4px #FECACA}
+.ord{display:grid;gap:9px;margin-top:12px}
+.oi{display:flex;align-items:center;gap:10px;border:2.5px dashed #CBD5E1;border-radius:14px;padding:10px 12px;background:#fff;cursor:pointer;font-size:17px;text-align:left;font-family:inherit;width:100%;color:var(--ink)}
+.oi img{width:110px;height:74px;object-fit:cover;border-radius:10px;flex:none}
+.oi .n{flex:none;width:32px;height:32px;border-radius:50%;border:2px dashed #94A3B8;display:grid;place-items:center;font-weight:800;color:#94A3B8}
+.oi.on{border-style:solid;border-color:var(--pri);background:#EEF2FF}.oi.on .n{background:var(--pri);border:0;color:#fff}
+.oi.good{border-style:solid;border-color:var(--ok);background:#F0FDF4}.oi.badx{border-style:solid;border-color:var(--bad);background:#FEF2F2}
+.fb{border-radius:16px;padding:14px;margin-top:14px;font-size:18px;line-height:1.5}
+.fb.ok{background:#F0FDF4;border:2px solid #86EFAC}.fb.no{background:#FEF2F2;border:2px solid #FCA5A5}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.nav .in{max-width:820px;margin:0 auto;display:flex;gap:10px}.nav .btn{flex:1}
+.plan{display:grid;gap:10px}
+.step{display:flex;align-items:center;gap:12px;border-radius:16px;padding:14px;background:#F8FAFC;font-size:18px}
+.step .s{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.stars{font-size:40px;letter-spacing:4px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../questions.js"></script>
+<script>
+// Personal review plans, built from each child's exam result on 6-Dec-2026.
+// Salem: 28/30, missed deposition (delta) and the order compaction -> cementation.
+// Raya: 25.5/30, missed constraint vs criterion, weathering (tree root), deposition (delta), and the sedimentary rock order.
+const KIDS = {
+  salem: {name: "Salem", color: "#2563EB", skills: ["wed", "sed"], check: [12, 23]},
+  raya:  {name: "Raya",  color: "#DB2777", skills: ["cc", "wed", "sed"], check: [2, 10, 12, 23]}
+};
+const I = n => "../img/" + n + ".jpg";
+const SK = {
+ cc: {title: "Criteria and Constraints", color: "#5B5BF7",
+  learn: [
+   {img: "pbridge", h: "Two kinds of rules", html: `<div class="big3">
+      <div class="k" style="background:#DCFCE7"><b class="w">✅ Criteria</b><span>What the design must <b>DO</b>. Its job.<br><i>The bridge must hold 10 blocks.</i></span></div>
+      <div class="k" style="background:#FFE4E6"><b class="w">⛔ Constraints</b><span>The <b>LIMITS</b>: time, money and materials.<br><i>You can use only 5 sheets of paper.</i></span></div></div>`},
+   {h: "Clue words", html: `<div class="big3">
+      <div class="k" style="background:#FFE4E6"><b class="w">Constraint</b><span><b>only</b> 2 sheets, <b>less than</b> $50, <b>no more than</b> $30, <b>in 15 minutes</b>, use <b>only</b> tape</span></div>
+      <div class="k" style="background:#DCFCE7"><b class="w">Criterion</b><span><b>must hold</b> 10 blocks, <b>must keep</b> students dry, <b>must float</b>, <b>must stand</b> up, must reach across</span></div></div>
+      <div class="tip">💡 Ask yourself: Is it a <b>JOB</b> the design must do? → <b>Criterion</b>.<br>Is it a <b>LIMIT</b> on time, money or materials? → <b>Constraint</b>.</div>`}
+  ],
+  qs: [
+   {t: "mc", img: "pbridge", q: "Students build a paper bridge. Which one is a CRITERION (a job the bridge must do)?", o: ["The bridge must hold 10 blocks", "Use only 5 sheets of paper", "Finish in 15 minutes", "Spend no more than $5"], e: "Holding 10 blocks is the bridge's job, so it is a criterion. The others are limits."},
+   {t: "mc", img: "pbridge", q: "Which one is a CONSTRAINT (a limit)?", o: ["Finish in 15 minutes", "The bridge must hold 10 blocks", "The bridge must reach across the books", "The blocks must not fall"], e: "15 minutes is a time limit, so it is a constraint. The others are jobs the bridge must do."},
+   {t: "mc", img: "shelter", q: "The shelter must keep students dry when it rains. Is this a criterion or a constraint?", o: ["Criterion", "Constraint"], e: "Keeping students dry is the shelter's job, so it is a criterion."},
+   {t: "mc", img: "shelter", q: "The shelter must cost no more than $50. Is this a criterion or a constraint?", o: ["Constraint", "Criterion"], e: "No more than $50 is a money limit, so it is a constraint."},
+   {t: "mc", img: "tower", q: "You can use only 2 sheets of paper to build the tower. Is this a criterion or a constraint?", o: ["Constraint", "Criterion"], e: "Only 2 sheets is a materials limit, so it is a constraint."},
+   {t: "mc", img: "tower", q: "The tower must stand up by itself for 1 minute. Is this a criterion or a constraint?", o: ["Criterion", "Constraint"], e: "Standing up is the tower's job, so it is a criterion."},
+   {t: "mc", img: "garden", q: "A watering system must water the plants every morning, and it must cost less than 100 AED. Which one is the CONSTRAINT?", o: ["It must cost less than 100 AED", "It must water the plants every morning"], e: "Less than 100 AED is a money limit, so it is the constraint. Watering the plants is the job, so it is the criterion."},
+   {t: "mc", q: "Which one is NOT a constraint?", o: ["The boat must float for 2 minutes", "Use only 10 straws", "Finish in 20 minutes", "Spend less than 15 AED"], e: "Floating is a job the boat must do, so it is a criterion, not a constraint."}
+  ]},
+ wed: {title: "Weathering, Erosion and Deposition", color: "#F97316",
+  learn: [
+   {img: "waterland", h: "3 steps change the land", html: `<div class="big3">
+      <div class="k" style="background:#FFEDD5"><b class="w">1. Weathering</b><span>= <b>BREAK</b>. The rock breaks into small pieces.</span></div>
+      <div class="k" style="background:#DBEAFE"><b class="w">2. Erosion</b><span>= <b>MOVE</b>. Water, wind, ice or gravity moves the pieces away.</span></div>
+      <div class="k" style="background:#DCFCE7"><b class="w">3. Deposition</b><span>= <b>DROP</b>. The pieces stop and pile up in a new place.</span></div></div>`},
+   {img: "root", h: "Weathering = BREAK", html: `<ul class="pts"><li>A tree root grows inside a crack.</li><li>The root pushes the rock, and the rock <b>breaks</b>.</li><li>Ice in a crack can break rock too.</li><li>The pieces do not move away yet. The rock only <b>breaks</b>.</li></ul>
+      <div class="tip">⚠️ Cementation is NOT weathering. Cementation <b>glues</b> pieces together. Weathering <b>breaks</b> rock apart.</div>`},
+   {img: "wadi", h: "Erosion = MOVE", html: `<ul class="pts"><li>Fast muddy water <b>carries</b> soil and stones down the wadi.</li><li>Strong wind <b>carries</b> sand across the desert.</li><li>If the pieces are <b>moving</b>, it is erosion.</li></ul>`},
+   {img: "delta", h: "Deposition = DROP", html: `<ul class="pts"><li>The river reaches the sea and the water <b>slows down</b>.</li><li>It <b>drops</b> the sand and mud it was carrying.</li><li>The sand <b>piles up</b> and makes new land.</li><li>Sand piling up in a new place = <b>deposition</b>.</li></ul>
+      <div class="tip">💡 Erosion is the <b>trip</b>. Deposition is the <b>stop</b>.<br>Moving water = erosion. Sand piled up at the end = deposition.</div>`},
+   {h: "Ask yourself 3 questions", html: `<div class="big3">
+      <div class="k" style="background:#FFEDD5"><span>Is the rock <b>breaking</b>?</span><b style="margin-left:auto">→ Weathering</b></div>
+      <div class="k" style="background:#DBEAFE"><span>Are the pieces <b>moving</b>?</span><b style="margin-left:auto">→ Erosion</b></div>
+      <div class="k" style="background:#DCFCE7"><span>Are the pieces <b>piling up</b> in a new place?</span><b style="margin-left:auto">→ Deposition</b></div></div>`}
+  ],
+  qs: [
+   {t: "pics", q: "Which picture shows DEPOSITION (sand dropped and piled up in a new place)?", p: ["delta", "root", "wadi", "wind"], e: "In the delta, the river slowed down and dropped its sand and mud. The sand piled up and made new land."},
+   {t: "pics", q: "Which picture shows WEATHERING (rock breaking)?", p: ["root", "delta", "wadi", "wind"], e: "The tree root is breaking the rock. Breaking = weathering."},
+   {t: "pics", q: "Which picture shows EROSION by water (pieces moving)?", p: ["wadi", "root", "delta", "sandstone"], e: "The fast muddy water is carrying soil and stones away. Moving = erosion."},
+   {t: "mc", q: "Water freezes in a crack. The ice pushes and the rock breaks into pieces. Which process is this?", o: ["Weathering", "Erosion", "Deposition", "Cementation"], e: "The rock breaks, so it is weathering."},
+   {t: "mc", img: "delta", q: "A river slows down near the sea and drops sand and mud. Which process is this?", o: ["Deposition", "Erosion", "Weathering", "Compaction"], e: "Dropping sand in a new place is deposition."},
+   {t: "mc", img: "wind", q: "Strong wind blows sand across the desert. Which process is this?", o: ["Erosion", "Deposition", "Weathering", "Cementation"], e: "The wind moves the sand, so it is erosion."},
+   {t: "mc", img: "sandhill", q: "After heavy rain, sand piles up at the BOTTOM of the hill. The pile of sand at the bottom is evidence of…", o: ["Deposition", "Weathering", "Cementation", "Compaction"], e: "The sand stopped and piled up at the bottom. Piling up = deposition. The channels in the hill show erosion."},
+   {t: "mc", q: "What is the difference between erosion and deposition?", o: ["Erosion moves pieces away. Deposition drops them in a new place.", "Erosion breaks rock. Deposition moves it.", "They are the same thing.", "Deposition breaks rock into pieces."], e: "Erosion is the trip (moving). Deposition is the stop (dropping)."},
+   {t: "mc", img: "root", q: "Which word means the SAME as weathering?", o: ["Breaking", "Moving", "Dropping", "Gluing"], e: "Weathering = breaking."},
+   {t: "order", q: "Put the 3 steps in order.", it: [["Weathering: the rock breaks", "root"], ["Erosion: the pieces move", "wadi"], ["Deposition: the pieces settle in a new place", "delta"]], e: "First the rock breaks, then the pieces move, and last they drop in a new place."}
+  ]},
+ sed: {title: "How Sedimentary Rock Forms", color: "#0EA5A0",
+  learn: [
+   {img: "tank", h: "Steps 1 and 2: Carry and Settle", html: `<ul class="pts"><li><b>1. Carry:</b> water carries sand and mud. We call it <b>sediment</b>.</li><li><b>2. Settle:</b> the sediment sinks and settles in flat <b>layers</b>.</li></ul>`},
+   {img: "cliff", h: "Step 3: Press (compaction)", html: `<ul class="pts"><li>New layers pile on top, again and again.</li><li>They are heavy. They <b>press down</b> on the layers below.</li><li>The pieces are squeezed close together.</li><li>Pressing = <b>compaction</b>.</li></ul>`},
+   {img: "sandstone", h: "Step 4: Glue (cementation)", html: `<ul class="pts"><li>Minerals in the water work like <b>glue</b>.</li><li>They <b>stick</b> the pieces together.</li><li>Now it is <b>sedimentary rock</b>, like sandstone.</li><li>Gluing = <b>cementation</b>.</li></ul>`},
+   {h: "Remember the order", html: `<div class="big3">
+      <div class="k" style="background:#E0F2FE"><b class="w">1. Carry</b><span>Water carries sediment.</span></div>
+      <div class="k" style="background:#E0F2FE"><b class="w">2. Settle</b><span>Sediment settles in layers.</span></div>
+      <div class="k" style="background:#FEF3C7"><b class="w">3. Press</b><span>Top layers press down. (compaction)</span></div>
+      <div class="k" style="background:#DCFCE7"><b class="w">4. Glue</b><span>Pieces stick together. (cementation)</span></div></div>
+      <div class="tip">💡 You can only press layers that are already there. So <b>Settle</b> comes before <b>Press</b>.<br>First <b>squeeze</b>, then <b>stick</b>: Compaction comes before Cementation.</div>`}
+  ],
+  qs: [
+   {t: "order", imgs: ["tank", "sandstone"], q: "Put the 4 steps in order.", it: [["Water carries sediment (sand and mud)"], ["The sediment settles in layers"], ["The top layers press down on the layers below"], ["The pieces stick together and become rock"]], e: "Carry → Settle → Press → Glue."},
+   {t: "mc", q: "What is COMPACTION?", o: ["The top layers press down on the layers below", "The pieces stick together like glue", "Water carries sand away", "The rock breaks into pieces"], e: "Compaction = pressing. The heavy top layers press down."},
+   {t: "mc", img: "sandstone", q: "What is CEMENTATION?", o: ["Minerals glue the pieces together", "The top layers press down", "The wind moves sand", "A root breaks the rock"], e: "Cementation = gluing. Minerals stick the pieces together."},
+   {t: "mc", q: "Which happens FIRST?", o: ["Compaction (press)", "Cementation (glue)"], e: "First the layers are pressed (compaction), then the pieces are glued (cementation)."},
+   {t: "mc", img: "tank", q: "Look at the tank. What is happening to the sand, mud and pebbles?", o: ["They settle in layers", "They are glued into rock", "They are breaking into pieces", "They are melting"], e: "The sediment sinks and settles in layers. This happens before pressing and gluing."},
+   {t: "mc", q: "The sediment has settled in layers. What happens NEXT?", o: ["The top layers press down on the layers below", "The pieces stick together and become rock", "Water carries the sediment", "The rock melts"], e: "After settling comes pressing (compaction). Gluing comes last."},
+   {t: "mc", img: "sandstone", q: "Sandstone is made of sand grains that were pressed and glued together. What kind of rock is it?", o: ["Sedimentary rock", "A fossil", "Lava", "Ice"], e: "Rock made from pressed and glued sediment is sedimentary rock."},
+   {t: "order", q: "Put the last 3 steps in order.", it: [["Settle in layers"], ["Press (compaction)"], ["Glue (cementation)"]], e: "Settle → Press → Glue."}
+  ]}
+};
+// Exam questions they missed come back at the end as the final check, with a short explanation.
+const CHECK_EXP = {
+  2: "Using only 5 sheets of paper is a LIMIT (materials), so it is the constraint. Reaching across the books is a job the bridge must do, so it is a criterion.",
+  10: "The root breaks the rock. Breaking = weathering. Cementation glues pieces together, the opposite of breaking.",
+  12: "The river slows down and drops sand and mud, and the sand piles up. Dropping = deposition.",
+  23: "Carry → Settle → Press (compaction) → Glue (cementation)."
+};
+const LET = "ABCD";
+const $ = s => document.querySelector(s), app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const shuf = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]} return a};
+const rng = n => [...Array(n).keys()];
+const PRAISE = ["Correct! Great job.", "Yes! Well done.", "Excellent!", "That's right!", "Super! You've got it."];
+
+// Exam questions -> same shape as practice questions
+function fromExam(id) {
+  const q = EXAM.Q[id];
+  if (q.t === "order") return {t: "order", q: q.q, it: q.items.map(x => [x[0], x[2]]), imgs: q.imgs, img: q.img, e: CHECK_EXP[id]};
+  return {t: "mc", q: q.q, img: q.img, table: q.table, o: q.opts.map(x => x[0]), a: q.a, e: CHECK_EXP[id]};
+}
+function getQ(ref) {return ref[0] === "x" ? fromExam(ref[1]) : SK[ref[0]].qs[ref[1]]}
+const ans = q => q.a == null ? 0 : q.a;   // practice questions list the right option first unless a is set
+
+let K = null, P = null;   // kid key, progress
+const save = () => localStorage.setItem("g4rev-" + K, JSON.stringify(P));
+function start(k) {
+  K = k; history.replaceState(null, "", "?k=" + k);
+  try {P = JSON.parse(localStorage.getItem("g4rev-" + k))} catch (e) {P = null}
+  if (!P) {P = {si: 0, phase: "learn", card: 0, queue: null, cur: null, stats: {}, done: false}; save()}
+  route();
+}
+function route() {
+  const kid = KIDS[K]; scrollTo(0, 0);
+  if (P.done) return finish();
+  if (P.si >= kid.skills.length) return practice("x");
+  const sk = kid.skills[P.si];
+  if (P.phase === "intro") return intro();
+  if (P.phase === "learn") return learn(sk);
+  return practice(sk);
+}
+function plan() {
+  const kid = KIDS[K];
+  const steps = kid.skills.map((s, i) => ({t: SK[s].title, c: SK[s].color, st: i < P.si ? "✔" : i === P.si ? "▶" : i + 1}))
+    .concat([{t: "Final check: the exam questions again", c: "#7C3AED", st: P.si > kid.skills.length - 1 ? "▶" : kid.skills.length + 1}]);
+  return `<div class="plan">${steps.map(s => `<div class="step"><span class="s" style="background:${s.c}">${s.st}</span><span>${esc(s.t)}</span></div>`).join("")}</div>`;
+}
+function home() {
+  K = null; history.replaceState(null, "", location.pathname);
+  app.innerHTML = `<div class="card c"><div style="font-size:54px">📚</div><h1>Science Review</h1><p class="mut">Grade 4 Science. Choose your name.</p>
+    <div class="who">${Object.entries(KIDS).map(([k, v]) => `<button data-k="${k}" style="background:${v.color}">${v.name}</button>`).join("")}</div></div>`;
+  app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => start(b.dataset.k));
+}
+function header(color, label, n, of) {
+  return `<div class="card" style="padding:12px 16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <span class="chip" style="background:${color}">${esc(label)}</span><span class="mut sm">${esc(KIDS[K].name)}</span></div>
+    ${of ? `<div class="bar"><i style="width:${100 * n / of}%;background:${color}"></i></div>` : ""}</div>`;
+}
+function learn(sk) {
+  const S = SK[sk], c = S.learn[P.card], kid = KIDS[K];
+  const first = P.si === 0 && P.card === 0;
+  app.innerHTML = (first ? `<div class="card"><h2>Hi ${esc(kid.name)}! 👋</h2><p style="font-size:18px">Great work in the exam! Here is your review. We will learn again the ideas you missed, practise them, and then answer the exam questions again.</p>${plan()}</div>` : "")
+    + header(S.color, S.title, P.card + 1, S.learn.length)
+    + `<div class="card"><h2>${esc(c.h)}</h2>${c.img ? `<img class="pic" src="${I(c.img)}" alt="">` : ""}${c.html}</div>
+    <div class="nav"><div class="in"><button class="btn ghost" id="pv" ${P.card ? "" : "disabled"}>Back</button><button class="btn" id="nx">${P.card === S.learn.length - 1 ? "Let's practise!" : "Next"}</button></div></div>`;
+  $("#pv").onclick = () => {P.card--; save(); route()};
+  $("#nx").onclick = () => {if (P.card < S.learn.length - 1) P.card++; else {P.phase = "practice"; P.queue = null} save(); route()};
+}
+function practice(sk) {
+  const kid = KIDS[K], isCheck = sk === "x";
+  if (!P.queue) {
+    const refs = isCheck ? kid.check.map(id => ["x", id]) : shuf(rng(SK[sk].qs.length)).map(i => [sk, i]);
+    P.queue = refs; P.total = refs.length; P.right = 0; P.first = {}; P.cur = null; save();
+  }
+  if (!P.queue.length) return skillDone(sk);
+  const ref = P.queue[0], q = getQ(ref), key = ref.join(":");
+  if (!P.cur || P.cur.key !== key) {
+    const n = q.t === "order" ? q.it.length : q.t === "pics" ? q.p.length : q.o.length;
+    let perm = q.fixed ? rng(n) : shuf(rng(n));
+    if (q.t === "order") while (perm.every((v, i) => v === i)) perm = shuf(rng(n));
+    P.cur = {key, perm, pick: null, seq: [], checked: false}; save();
+  }
+  const C = P.cur, color = isCheck ? "#7C3AED" : SK[sk].color, title = isCheck ? "Final check: exam questions" : SK[sk].title;
+  const right = q.t === "order" ? null : ans(q);
+  let body = "";
+  if (q.img) body += `<img class="pic" src="${I(q.img)}" alt="">`;
+  if (q.imgs) body += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${q.imgs.map(n => `<img class="pic" style="max-height:180px;object-fit:cover" src="${I(n)}" alt="">`).join("")}</div>`;
+  if (q.table) {const t = EXAM.tables[q.table]; body += `<table style="border-collapse:collapse;width:100%;font-size:16px;margin:8px 0"><tr>${t.head.map(h => `<th style="border:1px solid #CBD5E1;padding:7px;background:#EEF2FF">${esc(h)}</th>`).join("")}</tr>${t.rows.map(r => `<tr>${r.map(x => `<td style="border:1px solid #CBD5E1;padding:7px;text-align:center">${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`}
+  const cls = o => !C.checked ? "" : o === right ? " good" : o === C.pick ? " badx" : "";
+  if (q.t === "mc") body += `<div class="opts">${C.perm.map((o, i) => `<button class="opt${cls(o)}" data-o="${o}"><span class="L">${LET[i]}</span><span>${esc(q.o[o])}</span></button>`).join("")}</div>`;
+  else if (q.t === "pics") body += `<div class="pgrid">${C.perm.map((o, i) => `<button class="pbox${cls(o)}" data-o="${o}"><img src="${I(q.p[o])}" alt=""><span class="L">${LET[i]}</span></button>`).join("")}</div>`;
+  else body += `<p class="mut sm">Tap the boxes in order: first, second, third... Tap a box again to remove its number.</p><div class="ord">${C.perm.map(o => {const k = C.seq.indexOf(o);
+      const st = C.checked ? (k === o ? " good" : " badx") : k >= 0 ? " on" : "";
+      return `<button class="oi${st}" data-i="${o}"><span class="n">${k >= 0 ? k + 1 : ""}</span>${q.it[o][1] ? `<img src="${I(q.it[o][1])}" alt="">` : ""}<span>${esc(q.it[o][0])}</span></button>`}).join("")}</div>`;
+  let fb = "";
+  if (C.checked) {
+    const ok = C.ok;
+    fb = `<div class="fb ${ok ? "ok" : "no"}"><b>${ok ? PRAISE[Math.random() * PRAISE.length | 0] : "Not quite. Let's learn from it."}</b><br>${esc(q.e)}${q.t === "order" && !ok ? `<br><br><b>Right order:</b><br>${q.it.map((x, i) => (i + 1) + ". " + esc(x[0])).join("<br>")}` : ""}${ok ? "" : "<br><br><i>You will see this question again soon.</i>"}</div>`;
+  }
+  const done = P.total - P.queue.length;
+  app.innerHTML = header(color, title, done, P.total) + `<div class="card"><div class="qt">${esc(q.q)}</div>${body}${fb}</div>
+    <div class="nav"><div class="in"><button class="btn" id="go" ${C.checked ? "" : q.t === "order" ? (C.seq.length === q.it.length ? "" : "disabled") : "disabled"}>${C.checked ? "Next" : "Check"}</button></div></div>`;
+  if (!C.checked) {
+    app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {C.pick = +b.dataset.o; check(q)});
+    app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {const o = +b.dataset.i, k = C.seq.indexOf(o); if (k >= 0) C.seq.splice(k, 1); else C.seq.push(o); save(); keep(() => practice(sk))});
+  }
+  $("#go").onclick = () => {
+    if (!C.checked) return check(q);
+    const r = P.queue.shift();
+    if (!C.ok) P.queue.splice(Math.min(2, P.queue.length), 0, r);   // wrong: comes back after 2 questions
+    P.cur = null; save(); practice(sk); scrollTo(0, 0);
+  };
+  function check(q) {
+    C.ok = q.t === "order" ? C.seq.every((v, i) => v === i) : C.pick === ans(q);
+    C.checked = true;
+    if (!(key in P.first)) {P.first[key] = C.ok; if (C.ok) P.right++}
+    save(); keep(() => practice(sk));
+    setTimeout(() => {const f = $(".fb"); if (f) f.scrollIntoView({behavior: "smooth", block: "center"})}, 50);
+  }
+}
+function keep(f) {const y = scrollY; f(); scrollTo(0, y)}
+function skillDone(sk) {
+  const isCheck = sk === "x", kid = KIDS[K];
+  const pct = Math.round(100 * P.right / P.total), stars = pct >= 90 ? 3 : pct >= 60 ? 2 : 1;
+  P.stats[sk] = {right: P.right, total: P.total}; save();
+  const title = isCheck ? "Final check" : SK[sk].title;
+  app.innerHTML = `<div class="card c"><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div><h1>${isCheck ? "You did it!" : "Skill complete!"}</h1>
+    <h2>${esc(title)}</h2><p style="font-size:18px">Right the first time: <b>${P.right} of ${P.total}</b></p>
+    ${stars < 3 && !isCheck ? `<p class="mut">You fixed every mistake. Good work!</p>` : ""}</div>
+    <div class="card">${plan()}</div>
+    <div class="nav"><div class="in">${!isCheck && stars < 3 ? `<button class="btn ghost" id="again">Learn it again</button>` : ""}<button class="btn" id="go">${isCheck ? "See my results" : "Continue"}</button></div></div>`;
+  const again = $("#again"); if (again) again.onclick = () => {P.phase = "learn"; P.card = 0; P.queue = null; save(); route()};
+  $("#go").onclick = () => {
+    if (isCheck) {P.done = true; save(); return route()}
+    P.si++; P.phase = "learn"; P.card = 0; P.queue = null; save(); route();
+  };
+}
+function finish() {
+  const kid = KIDS[K];
+  const rows = kid.skills.concat(["x"]).map(s => {const st = P.stats[s] || {right: 0, total: 0}; return `<div class="step"><span class="s" style="background:${s === "x" ? "#7C3AED" : SK[s].color}">✔</span><span style="flex:1">${esc(s === "x" ? "Final check: exam questions" : SK[s].title)}</span><b>${st.right}/${st.total}</b></div>`}).join("");
+  app.innerHTML = `<div class="card c"><div style="font-size:60px">🏆</div><h1>Well done, ${esc(kid.name)}!</h1><p style="font-size:18px">You finished your science review.</p></div>
+    <div class="card"><h2>Right the first time</h2><div class="plan">${rows}</div></div>
+    <div class="card"><button class="btn ghost wide" id="re">Do the review again</button><p></p><button class="btn ghost wide" id="hm">Change name</button></div>`;
+  $("#re").onclick = () => {localStorage.removeItem("g4rev-" + K); start(K)};
+  $("#hm").onclick = home;
+}
+const k0 = new URLSearchParams(location.search).get("k");
+if (KIDS[k0]) start(k0); else home();
+</script>
+</body>
+</html>
