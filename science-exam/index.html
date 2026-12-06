@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Grade 4 Science Exam</title>
+<style>
+:root{--bg:#EEF2FF;--ink:#1E293B;--mut:#64748B;--line:#E2E8F0;--pri:#4F46E5;--ok:#16A34A;--bad:#DC2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:linear-gradient(160deg,#EEF2FF,#F0FDFA 60%,#FFF7ED);min-height:100%;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
+#app{max-width:860px;margin:0 auto;padding:14px 14px 90px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:18px;margin:12px 0}
+h1{font-size:26px;margin:6px 0 4px}h2{font-size:20px;margin:4px 0 10px}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-size:17px;font-weight:700;cursor:pointer;background:var(--pri);color:#fff;font-family:inherit}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:#EEF2FF;color:var(--pri)}.btn.red{background:#FEE2E2;color:var(--bad)}.btn.wide{width:100%}
+input.f{width:100%;font-size:18px;padding:13px 14px;border:2px solid var(--line);border-radius:14px;font-family:inherit;margin:6px 0 12px}
+input.f:focus{outline:0;border-color:var(--pri)}
+.hero{text-align:center}.hero .big{font-size:56px;line-height:1}
+.facts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.facts span{background:#F1F5F9;border-radius:99px;padding:6px 12px;font-size:14px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:0 0 16px 16px;padding:10px 14px;margin:-14px -14px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.bar{height:8px;background:#E2E8F0;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--pri);border-radius:9px;transition:width .3s}
+.chip{display:inline-block;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;color:#fff}
+.en{direction:ltr;text-align:left}
+.qt{font-size:21px;font-weight:700;line-height:1.45;margin:4px 0}
+.tr{direction:rtl;text-align:right;color:#0F766E;background:#F0FDFA;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:16px}
+.otr{display:block;direction:rtl;text-align:right;color:#0F766E;font-size:14px;font-weight:400;margin-top:3px}
+.trb{border:2px solid #99F6E4;background:#fff;color:#0F766E;border-radius:99px;padding:5px 12px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+.trb.on{background:#0F766E;color:#fff;border-color:#0F766E}
+.pic{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:14px;background:#F8FAFC;margin:10px 0;cursor:zoom-in}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pics2 .pic{max-height:200px;object-fit:cover}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:16px;direction:ltr}
+table.t th,table.t td{border:1px solid #CBD5E1;padding:8px;text-align:center}table.t th{background:#EEF2FF}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;cursor:pointer;font-size:18px;text-align:left;direction:ltr;font-family:inherit;width:100%;color:var(--ink)}
+.opt .L{flex:none;width:34px;height:34px;border-radius:50%;background:#F1F5F9;display:grid;place-items:center;font-weight:800}
+.opt.sel{border-color:var(--pri);background:#EEF2FF}.opt.sel .L{background:var(--pri);color:#fff}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pbox{position:relative;border:3px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;background:#F8FAFC;padding:0}
+.pbox img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.pbox .L{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pbox.sel{border-color:var(--pri);box-shadow:0 0 0 4px #C7D2FE}.pbox.sel .L{background:var(--pri);color:#fff}
+.ord{display:grid;gap:9px;margin-top:12px}
+.oi{display:flex;align-items:center;gap:10px;border:2.5px dashed #CBD5E1;border-radius:14px;padding:10px 12px;background:#fff;cursor:pointer;font-size:17px;direction:ltr;text-align:left;font-family:inherit;width:100%;color:var(--ink)}
+.oi img{width:124px;height:84px;object-fit:cover;border-radius:10px;flex:none}
+.oi .n{flex:none;width:32px;height:32px;border-radius:50%;border:2px dashed #94A3B8;display:grid;place-items:center;font-weight:800;color:#94A3B8}
+.oi.on{border-style:solid;border-color:var(--pri);background:#EEF2FF}.oi.on .n{background:var(--pri);border:0;color:#fff}
+.hint{font-size:14px;color:var(--mut);margin-top:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.nav .in{max-width:860px;margin:0 auto;display:flex;gap:10px}.nav .btn{flex:1}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:50;padding:10px}#lb.on{display:grid}#lb img{max-width:100%;max-height:100%;border-radius:10px}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:6px auto;font-size:40px;font-weight:800}
+.ring b{display:grid;place-items:center;width:118px;height:118px;border-radius:50%;background:#fff}
+.meter{margin:10px 0}.meter .h{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.meter .b{height:14px;background:#F1F5F9;border-radius:9px;overflow:hidden}.meter .b i{display:block;height:100%;border-radius:9px}
+.sec{text-align:center}.sec .chip{font-size:16px;padding:8px 18px}
+.adm table{border-collapse:collapse;width:100%;font-size:14px}
+.adm th,.adm td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:right;white-space:nowrap}
+.adm th{background:#F8FAFC;position:sticky;top:0}
+.adm tr.r{cursor:pointer}.adm tr.r:hover{background:#F8FAFC}
+.scroll{overflow-x:auto}
+.st{border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.st.d{background:#DCFCE7;color:#166534}.st.l{background:#DBEAFE;color:#1E40AF}.st.x{background:#FEE2E2;color:#991B1B}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:#F8FAFC;border-radius:14px;padding:12px;text-align:center}.kpi b{display:block;font-size:26px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60}
+a.link{color:var(--mut);font-size:13px;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
+<script src="questions.js"></script>
+<script>
+// Results go to the school's Google Apps Script web app (Google Sheet). Set after deployment.
+const API = "https://script.google.com/macros/s/AKfycbwhtAxHvX1PG7_IsDVE_YJxkY2dT5BrxiQk2U8Dd4mWvkDRNzJRUardskt47ZqzuWf1-w/exec";
+const E = window.EXAM, Q = E.Q, KEY = "g4exam-v1";
+const LV = {r:"تذكر", u:"فهم", a:"تطبيق وتحليل"};
+const LET = "ABCDEFGH";
+const $ = s => document.querySelector(s), app = $("#app");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img = n => "img/" + n + ".jpg";
+const shuf = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]} return a};
+const rng = n => [...Array(n).keys()];
+const maxOf = q => q.t === "order" ? 2 : 1;
+const MAX = Q.reduce((s, q) => s + maxOf(q), 0);
+function marks(q, r) {
+  if (r == null) return 0;
+  if (q.t === "order") {
+    if (!Array.isArray(r) || r.length !== q.items.length) return 0;
+    const c = r.filter((v, i) => v === i).length;
+    return Math.round(4 * c / q.items.length) / 2;
+  }
+  return r === q.a ? 1 : 0;
+}
+function band(p) {
+  return p >= 90 ? ["ممتاز", "#16A34A"] : p >= 75 ? ["جيد جدا", "#22C55E"] : p >= 60 ? ["جيد", "#CA8A04"] : p >= 50 ? ["مقبول", "#EA580C"] : ["يحتاج دعم", "#DC2626"];
+}
+function summarize(ans) {
+  let s = 0; const U = {}, L = {};
+  Q.forEach(q => {
+    const k = marks(q, ans[q.id]), mx = maxOf(q);
+    s += k; (U[q.u] = U[q.u] || [0, 0]); U[q.u][0] += k; U[q.u][1] += mx;
+    (L[q.lv] = L[q.lv] || [0, 0]); L[q.lv][0] += k; L[q.lv][1] += mx;
+  });
+  return {s, m: MAX, pct: Math.round(100 * s / MAX), U, L};
+}
+const pctOf = a => a ? Math.round(100 * a[0] / a[1]) : 0;
+function mmss(ms) {ms = Math.max(0, ms | 0); const t = Math.round(ms / 1000), h = t / 3600 | 0, m = (t % 3600) / 60 | 0, s = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0")}
+function toast(t) {const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600)}
+function zoom(src) {$("#lb img").src = src; $("#lb").classList.add("on")}
+
+// ---------- attempt state (kept on this device until a new student starts) ----------
+let S = null;
+try {S = JSON.parse(localStorage.getItem(KEY))} catch (e) {}
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+function rid() {return Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(36).padStart(2, "0")).join("")}
+function newAttempt(name, cls) {
+  const order = [1, 6, 7].flatMap(u => shuf(Q.filter(q => q.u === u).map(q => q.id)));
+  const perm = {};
+  Q.forEach(q => {
+    const n = q.t === "order" ? q.items.length : q.t === "pics" ? q.pics.length : q.opts.length;
+    if (q.t === "order") {let p; do {p = shuf(rng(n))} while (p.every((v, i) => v === i)); perm[q.id] = p}
+    else perm[q.id] = q.fixed ? rng(n) : shuf(rng(n));
+  });
+  S = {id: rid(), name, cls, order, perm, ans: {}, part: {}, time: {}, cur: 0, startedAt: Date.now(), ar: false, tr: 0, done: false};
+  save(); push(true);
+}
+
+// ---------- sending to the admin sheet ----------
+let sendT = null, retryT = null, sending = false;
+function push(now) {if (!S) return; S.unsent = true; save(); clearTimeout(sendT); sendT = setTimeout(send, now ? 0 : 1500)}
+async function send() {
+  if (!S || !/^https:/.test(API) || sending) return;
+  sending = true; clearTimeout(retryT);
+  const r = S.done ? summarize(S.ans) : null;
+  const body = {id: S.id, name: S.name, cls: S.cls, answered: Object.keys(S.ans).length, total: Q.length, finished: !!S.done,
+    score: r ? r.s : null, max: MAX, pct: r ? r.pct : null,
+    detail: {v: 1, tr: S.tr, ms: (S.finishedAt || Date.now()) - S.startedAt,
+      a: S.order.map(id => [id, S.ans[id] == null ? null : S.ans[id], Math.round((S.time[id] || 0) / 1000)])}};
+  try {
+    const res = await fetch(API, {method: "POST", body: JSON.stringify(body)});
+    const j = await res.json(); if (j.ok) S.unsent = false;
+  } catch (e) {}
+  sending = false; if (!S) return; save();
+  if (S.unsent) retryT = setTimeout(send, 8000);
+}
+window.addEventListener("online", () => S && S.unsent && send());
+
+// ---------- screens (student side is English only) ----------
+let tShow = 0, clock = null;
+const BAND_EN = {"ممتاز": "Excellent", "جيد جدا": "Very good", "جيد": "Good", "مقبول": "Pass", "يحتاج دعم": "Keep practising"};
+const LV_EN = {r: "Remember", u: "Understand", a: "Apply and analyse"};
+function setDir(ar) {document.documentElement.dir = ar ? "rtl" : "ltr"; document.documentElement.lang = ar ? "ar" : "en"; document.title = ar ? "نتائج امتحان العلوم - الصف الرابع" : "Grade 4 Science Exam"}
+function leaveQ() {if (S && !S.done && tShow) {const id = S.order[S.cur]; S.time[id] = (S.time[id] || 0) + (Date.now() - tShow); tShow = 0; save()}}
+function home() {
+  clearInterval(clock); leaveQ(); setDir(false);
+  if (S && S.done) return result();
+  if (S && !S.done) {
+    app.innerHTML = `<div class="card hero"><div class="big">📝</div><h1>${esc(E.title)}</h1>
+      <p><b>${esc(S.name)}</b>, you have not finished yet. You answered ${Object.keys(S.ans).length} of ${Q.length} questions.</p>
+      <button class="btn wide" id="go">Continue the exam</button><p></p>
+      <button class="btn ghost wide" id="nw">New student</button></div>${footer()}`;
+    $("#go").onclick = () => showQ();
+    $("#nw").onclick = () => {if (confirm(S.name + "'s exam will stay unfinished. Start for a new student?")) {S = null; localStorage.removeItem(KEY); home()}};
+    bindFooter(); return;
+  }
+  app.innerHTML = `<div class="card hero"><div class="big">🔬</div><h1>${esc(E.title)}</h1>
+    <div class="mut">Term 1: Engineering, Changes to Earth's Surface, Rocks and Fossils</div>
+    <div class="facts"><span>${Q.length} questions</span><span>${MAX} marks</span><span>Multiple choice</span><span>Put in order</span><span>About 30 minutes</span></div></div>
+    <div class="card"><label>Your full name</label><input class="f" id="nm" autocomplete="off" maxlength="60" placeholder="Write your name">
+    <label>Class</label><input class="f" id="cl" autocomplete="off" maxlength="20" placeholder="Example: 4B">
+    <button class="btn wide" id="st" disabled>Start the exam</button>
+    <p class="mut sm">Read each question carefully and look at the pictures. Answer every question, then tap Next. You can go back before you submit.</p></div>${footer()}`;
+  const nm = $("#nm"), st = $("#st");
+  nm.oninput = () => st.disabled = nm.value.trim().length < 3;
+  st.onclick = () => {newAttempt(nm.value.trim().replace(/\s+/g, " "), $("#cl").value.trim()); showQ()};
+  bindFooter();
+}
+const footer = () => `<p style="text-align:center"><a class="link" id="adm">Admin</a></p>`;
+function bindFooter() {const a = $("#adm"); if (a) a.onclick = adminLogin}
+
+function header() {
+  const n = Object.keys(S.ans).length;
+  const q = Q[S.order[S.cur]], u = E.units[q.u];
+  return `<div class="top"><div class="row"><b>${esc(S.name)}</b><span>Question ${S.cur + 1} of ${Q.length}</span><span id="clk">⏱ ${mmss(Date.now() - S.startedAt)}</span></div>
+    <div class="bar"><i style="width:${100 * n / Q.length}%"></i></div></div>
+    <div style="margin-top:12px"><span class="chip" style="background:${u.c}">${esc(u.en)}</span></div>`;
+}
+function showQ() {
+  leaveQ(); tShow = Date.now(); setDir(false);
+  clearInterval(clock); clock = setInterval(() => {const c = $("#clk"); if (c) c.textContent = "⏱ " + mmss(Date.now() - S.startedAt)}, 1000);
+  const id = S.order[S.cur], q = Q[id], p = S.perm[id], r = S.ans[id];
+  let body = "";
+  if (q.img) body += `<img class="pic" src="${img(q.img)}" alt="" data-z>`;
+  if (q.imgs) body += `<div class="pics2">${q.imgs.map(n => `<img class="pic" src="${img(n)}" alt="" data-z>`).join("")}</div>`;
+  if (q.table) {const t = E.tables[q.table]; body += `<table class="t"><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${t.rows.map(rw => `<tr>${rw.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`}
+  if (q.t === "mc") {
+    body += `<div class="opts">${p.map((o, i) => `<button class="opt${r === o ? " sel" : ""}" data-o="${o}"><span class="L">${LET[i]}</span><span>${esc(q.opts[o][0])}</span></button>`).join("")}</div>`;
+  } else if (q.t === "pics") {
+    body += `<div class="pgrid">${p.map((o, i) => `<button class="pbox${r === o ? " sel" : ""}" data-o="${o}"><img src="${img(q.pics[o])}" alt="">${q.fixed ? "" : `<span class="L">${LET[i]}</span>`}</button>`).join("")}</div>`;
+  } else {
+    const seq = r || S.part[id] || [];
+    body += `<div class="hint">Tap the boxes in order: first, second, third... Tap a box again to remove its number.</div>
+      <div class="ord">${p.map(o => {const k = seq.indexOf(o), it = q.items[o];
+        return `<button class="oi${k >= 0 ? " on" : ""}" data-i="${o}"><span class="n">${k >= 0 ? k + 1 : ""}</span>${it[2] ? `<img src="${img(it[2])}" alt="">` : ""}<span>${esc(it[0])}</span></button>`}).join("")}</div>
+      <p><button class="btn ghost" id="rs" style="padding:8px 14px;font-size:15px">Start the order again</button></p>`;
+  }
+  const last = S.cur === Q.length - 1;
+  app.innerHTML = header() +
+    `<div class="card"><div class="mut sm">${maxOf(q)} ${maxOf(q) > 1 ? "marks" : "mark"}</div>
+    <div class="qt">${S.cur + 1}. ${esc(q.q)}</div>${body}</div>
+    <div class="nav"><div class="in"><button class="btn ghost" id="pv" ${S.cur ? "" : "disabled"}>Back</button><button class="btn" id="nx" ${r == null ? "disabled" : ""}>${last ? "Submit the exam" : "Next"}</button></div></div>`;
+  app.querySelectorAll("[data-z]").forEach(el => el.onclick = () => zoom(el.src));
+  app.querySelectorAll("[data-o]").forEach(el => el.onclick = () => {S.ans[id] = +el.dataset.o; save(); push(); keepScroll(showQ)});
+  app.querySelectorAll("[data-i]").forEach(el => el.onclick = () => {
+    const o = +el.dataset.i; let seq = (S.ans[id] || S.part[id] || []).slice();
+    const k = seq.indexOf(o); if (k >= 0) seq.splice(k, 1); else seq.push(o);
+    if (seq.length === q.items.length) {S.ans[id] = seq; delete S.part[id]} else {delete S.ans[id]; S.part[id] = seq}
+    save(); push(); keepScroll(showQ);
+  });
+  const rs = $("#rs"); if (rs) rs.onclick = () => {delete S.ans[id]; delete S.part[id]; save(); push(); keepScroll(showQ)};
+  $("#pv").onclick = () => {if (S.cur) {leaveQ(); S.cur--; save(); showQ(); scrollTo(0, 0)}};
+  $("#nx").onclick = () => {if (S.ans[id] == null) return; leaveQ(); if (last) return submit(); S.cur++; save(); showQ(); scrollTo(0, 0)};
+}
+function keepScroll(f) {const y = scrollY; f(); scrollTo(0, y)}
+function submit() {
+  const miss = Q.length - Object.keys(S.ans).length;
+  if (miss) {const k = S.order.findIndex(id => S.ans[id] == null); alert(miss + " question(s) still have no answer."); S.cur = k; save(); return showQ()}
+  if (!confirm("Are you sure you want to submit? You cannot change your answers after this.")) {tShow = Date.now(); return}
+  S.done = true; S.finishedAt = Date.now(); save(); push(true); clearInterval(clock); result(); scrollTo(0, 0);
+}
+function meters(U, L, ar) {
+  const m = (lab, a, c) => {const p = pctOf(a); return `<div class="meter"><div class="h"><span>${esc(lab)}</span><b>${p}%</b></div><div class="b"><i style="width:${p}%;background:${c || band(p)[1]}"></i></div></div>`};
+  return `<h2>${ar ? "حسب الوحدة" : "By unit"}</h2>${[1, 6, 7].map(u => m(ar ? E.units[u].ar : E.units[u].en, U[u], E.units[u].c)).join("")}
+    <h2 style="margin-top:16px">${ar ? "حسب مستوى السؤال" : "By question type"}</h2>${["r", "u", "a"].map(k => m(ar ? LV[k] : LV_EN[k], L[k])).join("")}`;
+}
+function result() {
+  setDir(false);
+  const r = summarize(S.ans), b = band(r.pct);
+  app.innerHTML = `<div class="card hero"><div class="mut">${esc(S.name)}${S.cls ? " - " + esc(S.cls) : ""}</div>
+    <div class="ring" style="background:conic-gradient(${b[1]} ${r.pct * 3.6}deg,#E2E8F0 0)"><b>${r.pct}%</b></div>
+    <h1 style="color:${b[1]}">${BAND_EN[b[0]]}</h1><div>Score: <b>${r.s} out of ${r.m}</b></div>
+    <div class="mut sm">Time: ${mmss(S.finishedAt - S.startedAt)}</div>
+    <div class="mut sm" id="sy">${S.unsent ? "Sending your result..." : "Result sent ✔"}</div></div>
+    <div class="card">${meters(r.U, r.L, false)}</div>
+    <div class="card"><button class="btn ghost wide" id="nw">New student</button></div>${footer()}`;
+  $("#nw").onclick = () => {if (S.unsent && !confirm("Your result has not been sent yet. Check the internet. Start for a new student anyway?")) return; S = null; localStorage.removeItem(KEY); home()};
+  bindFooter();
+  if (S.unsent) {send(); const t = setInterval(() => {const e = $("#sy"); if (!e || !S) return clearInterval(t); if (!S.unsent) {e.textContent = "Result sent ✔"; clearInterval(t)}}, 1500)}
+}
+
+// ---------- admin ----------
+let PIN = sessionStorage.getItem("g4pin") || "", DATA = [];
+function adminLogin() {
+  clearInterval(clock); leaveQ(); setDir(true);
+  app.innerHTML = `<div class="card hero"><div class="big">🔐</div><h2>دخول المدير</h2>
+    <input class="f" id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="رمز الدخول" style="text-align:center;letter-spacing:6px">
+    <button class="btn wide" id="ok">دخول</button><p></p><button class="btn ghost wide" id="bk">رجوع</button><p class="bad" id="er"></p></div>`;
+  $("#ok").onclick = () => {PIN = $("#pin").value.trim(); load()};
+  $("#pin").onkeydown = e => {if (e.key === "Enter") $("#ok").click()};
+  $("#bk").onclick = home;
+  if (PIN) load();
+}
+async function load() {
+  const er = $("#er"); if (er) er.textContent = "جاري التحميل...";
+  if (!/^https:/.test(API)) {if (er) er.textContent = "رابط حفظ النتائج غير مضبوط."; return}
+  try {
+    const j = await (await fetch(API + "?pin=" + encodeURIComponent(PIN) + "&t=" + Date.now())).json();
+    if (!j.ok) {PIN = ""; sessionStorage.removeItem("g4pin"); if (er) er.textContent = "رمز الدخول غير صحيح"; return}
+    sessionStorage.setItem("g4pin", PIN); DATA = j.rows || []; dash();
+  } catch (e) {if (er) er.textContent = "تعذر الاتصال. تأكد من الإنترنت."}
+}
+const T = s => s ? new Date(s).getTime() : 0;
+const fmt = s => {if (!s) return "-"; const d = new Date(s); return d.toLocaleDateString("en-GB", {day: "2-digit", month: "2-digit"}) + " " + d.toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"})};
+function status(r) {
+  if (r.finished) return ["d", "أكمل"];
+  return Date.now() - T(r.lastSeen) < 20 * 60e3 ? ["l", "يختبر الآن"] : ["x", "لم يكمل"];
+}
+function parseDet(r) {try {return typeof r.detail === "string" ? JSON.parse(r.detail || "{}") : r.detail || {}} catch (e) {return {}}}
+function ansMap(d) {const a = {}; (d.a || []).forEach(([id, v]) => {if (v != null) a[id] = v}); return a}
+function dash() {
+  const rows = DATA.slice().sort((a, b) => T(b.started) - T(a.started));
+  const done = rows.filter(r => r.finished), avg = done.length ? Math.round(done.reduce((s, r) => s + (+r.pct || 0), 0) / done.length) : 0;
+  const live = rows.filter(r => status(r)[0] === "l").length;
+  // hardest questions across finished attempts
+  const qs = Q.map(q => ({q, got: 0, n: 0}));
+  done.forEach(r => {const a = ansMap(parseDet(r)); Q.forEach(q => {qs[q.id].n++; qs[q.id].got += marks(q, a[q.id]) / maxOf(q)})});
+  const hard = qs.filter(x => x.n).map(x => ({...x, p: Math.round(100 * x.got / x.n)})).sort((a, b) => a.p - b.p).slice(0, 5);
+  app.innerHTML = `<div class="card adm"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h2 style="margin:0">نتائج امتحان العلوم - الصف الرابع</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="sh">مشاركة التقرير</button><button class="btn ghost" id="rf">تحديث</button><button class="btn ghost" id="csv">تنزيل Excel</button><button class="btn red" id="out">خروج</button></div></div>
+    <div class="kpis" style="margin-top:12px"><div class="kpi"><b>${rows.length}</b>دخلوا الامتحان</div><div class="kpi"><b class="ok">${done.length}</b>أكملوا</div>
+      <div class="kpi"><b style="color:#1E40AF">${live}</b>يختبرون الآن</div><div class="kpi"><b class="bad">${rows.length - done.length - live}</b>لم يكملوا</div><div class="kpi"><b>${avg}%</b>متوسط النسبة</div></div></div>
+    <div class="card adm"><div class="scroll"><table><tr><th>الاسم</th><th>الصف</th><th>البداية</th><th>النهاية</th><th>المدة</th><th>الأسئلة</th><th>الدرجة</th><th>النسبة</th><th>المستوى</th><th>الحالة</th></tr>
+    ${rows.map((r, i) => {const s = status(r), p = r.finished ? +r.pct : null, b = p == null ? null : band(p);
+      return `<tr class="r" data-i="${DATA.indexOf(r)}"><td><b>${esc(r.name)}</b></td><td>${esc(r.cls)}</td><td>${fmt(r.started)}</td><td>${r.finished ? fmt(r.finished) : "-"}</td>
+        <td>${mmss((r.finished ? T(r.finished) : T(r.lastSeen)) - T(r.started))}</td><td>${r.answered}/${r.total}</td>
+        <td>${r.finished ? r.score + "/" + r.max : "-"}</td><td>${p == null ? "-" : `<b style="color:${b[1]}">${p}%</b>`}</td><td>${b ? b[0] : "-"}</td><td><span class="st ${s[0]}">${s[1]}</span></td></tr>`}).join("") || `<tr><td colspan="10" class="mut">لا يوجد طلاب بعد</td></tr>`}
+    </table></div><p class="mut sm">اضغط على اسم الطالب لعرض التفاصيل. «لم يكمل»: بدأ الامتحان وما سلم خلال (20) دقيقة من آخر إجابة.</p></div>
+    ${hard.length ? `<div class="card adm"><h2>أصعب الأسئلة (أقل نسبة إجابة صحيحة)</h2>${hard.map(x => `<div class="meter"><div class="h"><span style="flex:1">${esc(x.q.ar)}</span><b>${x.p}%</b></div><div class="b"><i style="width:${x.p}%;background:${band(x.p)[1]}"></i></div><div class="mut sm">${esc(E.units[x.q.u].ar)} - ${LV[x.q.lv]}</div></div>`).join("")}</div>` : ""}`;
+  $("#rf").onclick = load; $("#out").onclick = () => {PIN = ""; sessionStorage.removeItem("g4pin"); home()};
+  $("#csv").onclick = csv; $("#sh").onclick = () => shareText(classReport(), "تقرير امتحان العلوم");
+  app.querySelectorAll("tr.r").forEach(tr => tr.onclick = () => detail(DATA[+tr.dataset.i]));
+  scrollTo(0, 0);
+}
+function showAns(q, v) {
+  if (v == null) return "-";
+  if (q.t === "order") return v.map(i => q.items[i][1]).join(" ← ");
+  return q.t === "pics" ? "صورة " + PIC_AR[q.pics[v]] : q.opts[v][1];
+}
+const PIC_AR = {tileA: "أرض متشققة", tileB: "انهيار أرضي", tileC: "رمل يتحرك بالريح", tileD: "جليدية", fshell: "أحفورة صدفة", leaf: "ورقة شجر", pebble: "حصى في نهر", bottle: "علبة بلاستيك"};
+function rightAns(q) {return q.t === "order" ? q.items.map(x => x[1]).join(" ← ") : q.t === "pics" ? "صورة " + PIC_AR[q.pics[q.a]] : q.opts[q.a][1]}
+function detail(r) {
+  const d = parseDet(r), a = ansMap(d), sm = summarize(a), s = status(r);
+  const secs = {}; (d.a || []).forEach(([id, v, t]) => secs[id] = t);
+  const list = (d.a || Q.map(q => [q.id])).map(([id], i) => {const q = Q[id], v = a[id], k = v == null ? null : marks(q, v);
+    return `<tr><td>${i + 1}</td><td>${esc(E.units[q.u].ar.split(":")[0])}</td><td style="white-space:normal;min-width:220px">${esc(q.ar)}</td>
+      <td style="white-space:normal">${esc(showAns(q, v))}</td><td>${k == null ? "-" : k === maxOf(q) ? '<span class="ok">✔</span>' : k > 0 ? `<span style="color:#CA8A04">${k}/${maxOf(q)}</span>` : '<span class="bad">✘</span>'}</td>
+      <td style="white-space:normal">${k === maxOf(q) ? "" : esc(rightAns(q))}</td><td>${secs[id] != null ? secs[id] + " ث" : "-"}</td></tr>`}).join("");
+  app.innerHTML = `<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="bk">رجوع للقائمة</button><button class="btn" id="sh">مشاركة تقرير الطالب</button></div>
+    <div class="card hero"><h2>${esc(r.name)}${r.cls ? " - " + esc(r.cls) : ""}</h2><span class="st ${s[0]}">${s[1]}</span>
+      <div class="facts"><span>البداية: ${fmt(r.started)}</span><span>النهاية: ${r.finished ? fmt(r.finished) : "-"}</span><span>المدة: ${mmss((r.finished ? T(r.finished) : T(r.lastSeen)) - T(r.started))}</span><span>جاوب ${r.answered}/${r.total}</span></div>
+      ${r.finished ? `<div class="ring" style="background:conic-gradient(${band(+r.pct)[1]} ${r.pct * 3.6}deg,#E2E8F0 0)"><b>${r.pct}%</b></div><h2 style="color:${band(+r.pct)[1]}">${band(+r.pct)[0]} - ${r.score} من ${r.max}</h2>` : `<p class="mut">ما سلم الامتحان. الإجابات اللي تحت هي اللي جاوبها قبل ما يوقف.</p>`}</div>
+    <div class="card">${meters(sm.U, sm.L, true)}</div>
+    <div class="card adm"><h2>الإجابات سؤال سؤال</h2><div class="scroll"><table><tr><th>#</th><th>الوحدة</th><th>السؤال</th><th>إجابة الطالب</th><th>النتيجة</th><th>الإجابة الصحيحة</th><th>الوقت</th></tr>${list}</table></div></div>
+    <div class="card"><button class="btn red" id="del">حذف هذه المحاولة</button></div>`;
+  $("#bk").onclick = dash; $("#sh").onclick = () => shareText(studentReport(r), "تقرير " + r.name);
+  $("#del").onclick = async () => {
+    if (!confirm("حذف محاولة " + r.name + " نهائيا من النتائج؟")) return;
+    try {const j = await (await fetch(API, {method: "POST", body: JSON.stringify({pin: PIN, del: r.id})})).json(); if (j.ok) {toast("تم الحذف"); load()} else toast("ما تم الحذف")} catch (e) {toast("تعذر الاتصال")}
+  };
+  scrollTo(0, 0);
+}
+
+function durOf(r) {return mmss((r.finished ? T(r.finished) : T(r.lastSeen)) - T(r.started))}
+function classReport() {
+  const rows = DATA.slice().sort((a, b) => (+b.pct || -1) - (+a.pct || -1));
+  const done = rows.filter(r => r.finished), notDone = rows.filter(r => !r.finished);
+  const avg = done.length ? Math.round(done.reduce((s, r) => s + (+r.pct || 0), 0) / done.length) : 0;
+  const L = ["تقرير امتحان العلوم - الصف الرابع", "التاريخ: " + new Date().toLocaleDateString("en-GB"), "",
+    "دخلوا الامتحان: " + rows.length + "، أكملوا: " + done.length + "، لم يكملوا: " + notDone.length, "متوسط النسبة: " + avg + "%", ""];
+  if (done.length) {L.push("النتائج:"); done.forEach((r, i) => L.push((i + 1) + ". " + r.name + (r.cls ? " (" + r.cls + ")" : "") + ": " + r.score + " من " + r.max + "، " + r.pct + "%، " + band(+r.pct)[0] + "، المدة " + durOf(r)))}
+  if (notDone.length) {L.push("", "لم يسلموا:"); notDone.forEach(r => L.push("- " + r.name + (r.cls ? " (" + r.cls + ")" : "") + ": جاوب " + r.answered + " من " + r.total + "، " + status(r)[1]))}
+  if (done.length) {
+    const U = {}, Lv = {};
+    done.forEach(r => {const sm = summarize(ansMap(parseDet(r))); [1, 6, 7].forEach(u => {(U[u] = U[u] || [0, 0]); U[u][0] += sm.U[u][0]; U[u][1] += sm.U[u][1]}); ["r", "u", "a"].forEach(k => {(Lv[k] = Lv[k] || [0, 0]); Lv[k][0] += sm.L[k][0]; Lv[k][1] += sm.L[k][1]})});
+    L.push("", "متوسط الاستيعاب حسب الوحدة:"); [1, 6, 7].forEach(u => L.push("- " + E.units[u].ar + ": " + pctOf(U[u]) + "%"));
+    L.push("", "حسب مستوى السؤال:"); ["r", "u", "a"].forEach(k => L.push("- " + LV[k] + ": " + pctOf(Lv[k]) + "%"));
+  }
+  return L.join("\n");
+}
+function studentReport(r) {
+  const d = parseDet(r), a = ansMap(d), sm = summarize(a);
+  const L = ["تقرير امتحان العلوم - الصف الرابع", "الطالب: " + r.name + (r.cls ? " (" + r.cls + ")" : ""),
+    "البداية: " + fmt(r.started) + "، النهاية: " + (r.finished ? fmt(r.finished) : "-") + "، المدة: " + durOf(r)];
+  if (r.finished) L.push("الدرجة: " + r.score + " من " + r.max + " (" + r.pct + "%) - " + band(+r.pct)[0]);
+  else L.push("الحالة: " + status(r)[1] + "، جاوب " + r.answered + " من " + r.total);
+  L.push("", "حسب الوحدة:"); [1, 6, 7].forEach(u => L.push("- " + E.units[u].ar + ": " + pctOf(sm.U[u]) + "%"));
+  L.push("", "حسب مستوى السؤال:"); ["r", "u", "a"].forEach(k => L.push("- " + LV[k] + ": " + pctOf(sm.L[k]) + "%"));
+  const wrong = (d.a || []).map(x => x[0]).filter(id => a[id] != null && marks(Q[id], a[id]) < maxOf(Q[id]));
+  if (wrong.length) {L.push("", "أسئلة تحتاج مراجعة (" + wrong.length + "):"); wrong.forEach(id => L.push("- " + Q[id].ar))}
+  return L.join("\n");
+}
+async function shareText(text, title) {
+  if (navigator.share) {try {await navigator.share({title, text}); return} catch (e) {if (e.name === "AbortError") return}}
+  try {await navigator.clipboard.writeText(text); toast("تم نسخ التقرير، الصقه في الواتساب أو الإيميل")} catch (e) {prompt("انسخ التقرير:", text)}
+}
+function csv() {
+  const head = ["الاسم", "الصف", "البداية", "النهاية", "المدة (دقيقة)", "الأسئلة المجابة", "الدرجة", "من", "النسبة", "المستوى", "الحالة", "الوحدة 1", "الوحدة 6", "الوحدة 7", "تذكر", "فهم", "تطبيق وتحليل"];
+  const lines = [head].concat(DATA.slice().sort((a, b) => T(a.started) - T(b.started)).map(r => {
+    const sm = summarize(ansMap(parseDet(r))), f = !!r.finished;
+    return [r.name, r.cls, fmt(r.started), f ? fmt(r.finished) : "", Math.round(((f ? T(r.finished) : T(r.lastSeen)) - T(r.started)) / 6e4), r.answered + "/" + r.total,
+      f ? r.score : "", r.max, f ? r.pct : "", f ? band(+r.pct)[0] : "", status(r)[1],
+      ...[1, 6, 7].map(u => f ? pctOf(sm.U[u]) : ""), ...["r", "u", "a"].map(k => f ? pctOf(sm.L[k]) : "")];
+  }));
+  const txt = "﻿" + lines.map(l => l.map(c => `"${String(c == null ? "" : c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {type: "text/csv"})); a.download = "science-exam-results.csv"; a.click();
+}
+home();
+if (S && S.unsent) send();
+</script>
+</body>
+</html>
